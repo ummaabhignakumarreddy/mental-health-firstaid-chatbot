@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Firstaid-Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Spline 3D Viewer Script -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.51/build/spline-viewer.js"></script>
+</head>
+
+<body class="theme-calm chat-page">
+
+    <div class="ambient-glow"></div>
+
+    <!-- Emotion Engine 3D Background -->
+    <div class="spline-bg-wrapper">
+        <spline-viewer url="https://prod.spline.design/kS3D7QO8wH0K3sFz/scene.splinecode"></spline-viewer>
+    </div>
+
+    <!-- Main Chat UI -->
+    <div class="chat-layout">
+        <div class="header">
+            <h3>Health Monitor-ChatBot</h3>
+            <div class="stress-indicator" id="stress-indicator">
+                <span class="emoji">✨</span>
+                <span class="level">Evaluating...</span>
+            </div>
+            <!-- Hidden to prevent JS crash -->
+            <div id="emotion-status" style="display: none;"></div>
+        </div>
+
+        <div id="chat-box" class="chat-box"></div>
+
+        <div class="input-area">
+            <textarea id="user-input" placeholder="Type your message or use voice..." rows="1"></textarea>
+            <button type="button" id="voice-btn" onclick="toggleVoice()" class="btn voice-btn"
+                title="Push to talk (Microphone)">
+                🎤
+            </button>
+            <button type="button" onclick="sendMessage()" class="btn primary-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Crisis Map Modal -->
+    <div class="crisis-map-modal" id="crisis-map-modal">
+        <div class="crisis-map-container">
+            <div class="crisis-map-header">
+                <h2>Emergency Services & Hospitals Nearby</h2>
+                <button class="close-map-btn" onclick="closeMapModal()">&times;</button>
+            </div>
+
+
+
+            <div class="crisis-iframe-wrapper">
+                <iframe id="emergency-map-frame"
+                    src="https://maps.google.com/maps?q=hospitals+near+me&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

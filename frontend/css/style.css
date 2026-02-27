@@ -1,0 +1,621 @@
+:root {
+    /* Deep Space Palette */
+    --bg-color: #010103;
+    /* Deep Void Black (Even darker) */
+    --glass-bg: rgba(10, 10, 15, 0.70);
+    /* Dark Cosmic Glass */
+    --glass-border: rgba(255, 255, 255, 0.08);
+    /* Starlight reflection */
+
+    --text-color: #f0f4ff;
+    /* Starlight white */
+
+    /* Chat Bubbles */
+    --msg-user: rgba(150, 100, 255, 0.15);
+    /* Soft Nebula Purple for user */
+    --msg-user-border: rgba(150, 100, 255, 0.4);
+    --msg-bot: rgba(255, 255, 255, 0.05);
+    /* Ghostly white for bot */
+    --msg-bot-border: rgba(255, 255, 255, 0.1);
+
+    /* Emotion Themes (Anchored around Cosmos colors) */
+    --glow-color: #4B0082;
+    /* Deep Indigo / Nebula Blue */
+    --glow-spread: 150px;
+    --theme-speed: 10s;
+}
+
+/* Cosmic Emotion Themes */
+body.theme-calm {
+    --glow-color: #00FA9A;
+    /* Aurora Emerald/Teal replacing blue */
+    --glow-spread: 150px;
+    --theme-speed: 12s;
+}
+
+body.theme-anxious,
+body.theme-anxiety {
+    --glow-color: #8A2BE2;
+    /* Pulsing Violet / Magenta */
+    --glow-spread: 180px;
+    --theme-speed: 3s;
+}
+
+body.theme-sad {
+    --glow-color: #B0C4DE;
+    /* Cold Ice Blue / Dying Star */
+    --glow-spread: 100px;
+    --theme-speed: 15s;
+}
+
+body.theme-angry {
+    --glow-color: #FF4500;
+    /* Supernova Red/Orange */
+    --glow-spread: 200px;
+    --theme-speed: 4s;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 2s ease;
+}
+
+/* Deep Space Animated Starfield (Pure CSS) */
+body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200vw;
+    height: 200vh;
+    background: transparent;
+    background-image: radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.9), rgba(0, 0, 0, 0));
+    background-size: 200px 200px;
+    z-index: -3;
+    animation: slowStarRotation 200s linear infinite;
+    opacity: 0.6;
+}
+
+/* Abstract Ambient Lighting / Nebula Clouds */
+.ambient-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 800px;
+    height: 800px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--glow-color);
+    filter: blur(var(--glow-spread));
+    opacity: 0.3;
+    z-index: -2;
+    animation: cosmicPulse var(--theme-speed) infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 3s ease;
+    mix-blend-mode: screen;
+}
+
+/* 3D Spline Background Wrapper */
+.spline-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.85;
+    animation: cosmicFloat 18s infinite ease-in-out;
+    mix-blend-mode: screen;
+    /* Blends the 3D model into the space background smoothly */
+}
+
+spline-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+/* Center Landing Page Structure */
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* High-End Dark Glassmorphism HUD Panels */
+.hero-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    padding: 70px 60px;
+    max-width: 550px;
+    text-align: center;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), inset 0 2px 20px rgba(255, 255, 255, 0.05);
+    animation: slideUpFade 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 40px var(--glow-color);
+    letter-spacing: -2px;
+    transition: text-shadow 2s ease;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 50px;
+    color: #b0c4de;
+    font-weight: 300;
+}
+
+/* Chat Layout - Floating Cosmic Panel */
+.chat-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.header h3 {
+    margin: 0;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--glow-color);
+    transition: text-shadow 2s ease;
+    flex-grow: 1;
+    /* Let the title take up available space before the indicator */
+}
+
+/* Crisis Map Modal Styles */
+.crisis-map-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.crisis-map-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.crisis-map-container {
+    background: rgba(15, 15, 20, 0.9);
+    border: 1px solid rgba(255, 50, 50, 0.5);
+    border-radius: 30px;
+    padding: 30px;
+    width: 80%;
+    max-width: 800px;
+    height: 70vh;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transform: translateY(50px);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.crisis-map-modal.active .crisis-map-container {
+    transform: translateY(0);
+}
+
+.crisis-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.crisis-map-header h2 {
+    color: #ff4d4d;
+    margin: 0;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--glow-color);
+    transition: text-shadow 2s ease;
+    flex-grow: 1;
+}
+
+
+
+.close-map-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-map-btn:hover {
+    color: #ff4d4d;
+}
+
+.crisis-iframe-wrapper {
+    flex-grow: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+}
+
+.crisis-iframe-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.chat-layout {
+    width: 100%;
+    max-width: 900px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, rgba(20, 20, 35, 0.7) 0%, rgba(10, 10, 20, 0.85) 100%);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 40px;
+    box-shadow:
+        0 50px 100px rgba(0, 0, 0, 0.8),
+        0 15px 35px rgba(0, 0, 0, 0.6),
+        inset 0 2px 5px rgba(255, 255, 255, 0.1),
+        inset 0 -5px 20px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    animation: superSmoothFloat 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    transform: perspective(1000px) translateZ(0);
+}
+
+.header {
+    padding: 35px 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    /* Spread elements out */
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.header h3 {
+    margin: 0;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 2px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--glow-color);
+    transition: text-shadow 2s ease;
+    flex-grow: 1;
+    /* Let the title take up available space before the indicator */
+}
+
+.stress-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 15px rgba(var(--glow-color), 0.2);
+    transition: all 0.5s ease;
+    margin-left: auto;
+    /* Push it to the far right of the header container */
+}
+
+.stress-indicator .emoji {
+    font-size: 1.4rem;
+}
+
+.stress-indicator .level {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-color);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    scroll-behavior: smooth;
+}
+
+.message {
+    padding: 20px 28px;
+    border-radius: 20px;
+    max-width: 75%;
+    line-height: 1.7;
+    font-size: 1.15rem;
+    animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.user {
+    align-self: flex-end;
+    background: var(--msg-user);
+    border: 1px solid var(--msg-user-border);
+    border-bottom-right-radius: 4px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(150, 100, 255, 0.1);
+}
+
+.bot {
+    align-self: flex-start;
+    background: var(--msg-bot);
+    border: 1px solid var(--msg-bot-border);
+    border-bottom-left-radius: 4px;
+    color: #e0e0ff;
+}
+
+/* Typing Cursor Effect */
+.gemini-cursor::after {
+    content: '▋';
+    margin-left: 6px;
+    color: var(--glow-color);
+    animation: blink 1s infinite step-start;
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+/* Input Area */
+.input-area {
+    padding: 30px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+textarea {
+    flex: 1;
+    background: rgba(25, 25, 45, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 22px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    resize: none;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: inset 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+textarea:focus {
+    border-color: var(--glow-color);
+    box-shadow: 0 0 20px rgba(150, 100, 255, 0.3), inset 0 5px 20px rgba(0, 0, 0, 0.3);
+    background: rgba(30, 30, 60, 0.8);
+}
+
+/* Cosmic Buttons */
+.btn {
+    padding: 20px 40px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-glow {
+    background: transparent;
+    border: 1px solid var(--glow-color);
+    color: #fff;
+    box-shadow: 0 0 20px var(--glow-color), inset 0 0 15px var(--glow-color);
+    backdrop-filter: blur(10px);
+}
+
+.btn-glow:hover {
+    background: var(--glow-color);
+    color: #fff;
+    box-shadow: 0 0 40px var(--glow-color), 0 0 80px var(--glow-color);
+    transform: translateY(-5px) scale(1.05);
+}
+
+.input-area .primary-btn {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    width: 70px;
+    background: var(--glow-color);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px var(--glow-color), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-area .primary-btn svg path {
+    stroke: #fff;
+}
+
+.input-area .primary-btn:hover {
+    background: #fff;
+    box-shadow: 0 15px 50px rgba(255, 255, 255, 0.8);
+    transform: translateY(-5px) scale(1.1) rotate(5deg);
+}
+
+.input-area .primary-btn:hover svg path {
+    stroke: var(--glow-color);
+}
+
+.input-area .voice-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-area .voice-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.input-area .voice-btn.recording {
+    background: var(--glow-color);
+    color: #000;
+    animation: voicePulse 1.5s infinite;
+    box-shadow: 0 0 25px var(--glow-color);
+}
+
+@keyframes voicePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(var(--glow-color-rgb, 0, 250, 154), 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(var(--glow-color-rgb, 0, 250, 154), 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(var(--glow-color-rgb, 0, 250, 154), 0);
+    }
+}
+
+/* Beautiful Smooth Animations */
+@keyframes cosmicPulse {
+    0% {
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(0.9) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+    }
+}
+
+@keyframes cosmicFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1.02);
+    }
+
+    50% {
+        transform: translateY(-25px) scale(1);
+    }
+}
+
+@keyframes slowStarRotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes superSmoothFloat {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95) perspective(1000px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) perspective(1000px);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.85);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
